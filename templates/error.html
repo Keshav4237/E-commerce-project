@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} {{ title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:560px; padding:80px 24px;">
+  <div class="empty-state">
+    <span class="eyebrow">Error {{ code }}</span>
+    <h1 class="serif" style="font-size:32px; margin-bottom:10px;">{{ title }}</h1>
+    <p>{{ message }}</p>
+    <div style="display:flex; justify-content:center; gap:10px;">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Back Home</a>
+      <a href="{{ url_for('catalog') }}" class="btn btn-secondary">Browse Shop</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

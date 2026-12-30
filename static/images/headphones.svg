@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f7f4ef"/>
+      <stop offset="100%" stop-color="#e9e4dc"/>
+    </radialGradient>
+    <linearGradient id="band" x1="120" y1="80" x2="280" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3c3935"/>
+      <stop offset="100%" stop-color="#191816"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#302d2a"/>
+      <stop offset="100%" stop-color="#141311"/>
+    </linearGradient>
+    <filter id="shadow" x="60" y="290" width="280" height="60" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="316" rx="95" ry="18" fill="#181715" opacity="0.14" filter="url(#shadow)"/>
+  <!-- Headband -->
+  <path d="M110 218V178C110 123 150 86 200 86C250 86 290 123 290 178V218" stroke="url(#band)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M122 178C122 132 157 98 200 98C243 98 278 132 278 178" stroke="#5b564f" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <!-- Metal yokes -->
+  <path d="M110 198L116 244" stroke="#b6afa4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M290 198L284 244" stroke="#b6afa4" stroke-width="8" stroke-linecap="round"/>
+  <!-- Left ear cup -->
+  <rect x="86" y="206" width="52" height="96" rx="26" fill="url(#cup)"/>
+  <rect x="122" y="216" width="24" height="76" rx="12" fill="#46413b"/>
+  <circle cx="104" cy="254" r="7" fill="#c7b59b" opacity="0.7"/>
+  <!-- Right ear cup -->
+  <rect x="262" y="206" width="52" height="96" rx="26" fill="url(#cup)"/>
+  <rect x="254" y="216" width="24" height="76" rx="12" fill="#46413b"/>
+  <circle cx="296" cy="254" r="7" fill="#c7b59b" opacity="0.7"/>
+  <!-- Subtle accent ring -->
+  <line x1="110" y1="200" x2="110" y2="210" stroke="#b85d3b" stroke-width="3"/>
+  <line x1="290" y1="200" x2="290" y2="210" stroke="#b85d3b" stroke-width="3"/>
+</svg>

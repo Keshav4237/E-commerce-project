@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f7f4ef"/>
+      <stop offset="100%" stop-color="#e5e0d7"/>
+    </radialGradient>
+    <filter id="sh" x="95" y="290" width="210" height="55" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="312" rx="84" ry="15" fill="#181715" opacity="0.16" filter="url(#sh)"/>
+  <!-- Page block behind cover -->
+  <rect x="132" y="102" width="146" height="202" rx="8" fill="#f5f1e8"/>
+  <!-- Linen cover -->
+  <rect x="122" y="96" width="148" height="206" rx="10" fill="#5e6b62"/>
+  <!-- Spine crease -->
+  <rect x="122" y="96" width="22" height="206" rx="10" fill="#4c574f"/>
+  <line x1="146" y1="98" x2="146" y2="300" stroke="#3f4841" stroke-width="2" opacity="0.45"/>
+  <!-- Elastic strap -->
+  <rect x="242" y="96" width="8" height="206" fill="#2c2a27"/>
+  <!-- Ribbon bookmark -->
+  <path d="M196 302V326L203 319L210 326V302Z" fill="#b85d3b"/>
+  <!-- Debossed title box -->
+  <rect x="172" y="146" width="54" height="20" rx="3" stroke="#d9dfd8" stroke-width="1.5" opacity="0.55"/>
+  <line x1="184" y1="156" x2="214" y2="156" stroke="#d9dfd8" stroke-width="1.5" opacity="0.55"/>
+</svg>

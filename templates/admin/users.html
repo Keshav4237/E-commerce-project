@@ -1,0 +1,36 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Customers — {{ app_name }}{% endblock %}
+
+{% block admin_content %}
+<div style="margin-bottom:20px;">
+  <h1 class="serif" style="font-size:30px; margin-bottom:4px;">Users &amp; Customers</h1>
+  <p class="section-subtitle">Aggregate customer order counts and lifetime spend via SQL <code>GROUP BY</code>.</p>
+</div>
+
+<div class="card table-wrap" style="padding:0;">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Orders</th>
+        <th>Total Spend</th>
+        <th>Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+        <tr>
+          <td><strong>{{ user.full_name }}</strong></td>
+          <td>{{ user.email }}</td>
+          <td><span class="badge {{ 'badge-sale' if user.role == 'admin' else 'badge-neutral' }}">{{ user.role | title }}</span></td>
+          <td>{{ user.order_count }}</td>
+          <td><strong>{{ user.total_spent_cents | money }}</strong></td>
+          <td>{{ user.created_at | short_date }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

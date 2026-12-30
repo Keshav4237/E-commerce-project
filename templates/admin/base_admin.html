@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Console — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h3>Admin Console</h3>
+      <nav class="admin-nav">
+        <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if endpoint == 'admin_dashboard' else '' }}">Overview</a>
+        <a href="{{ url_for('admin_products') }}" class="{{ 'active' if endpoint in ['admin_products', 'admin_product_new', 'admin_product_edit'] else '' }}">Products</a>
+        <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if endpoint == 'admin_orders' else '' }}">Orders</a>
+        <a href="{{ url_for('admin_users') }}" class="{{ 'active' if endpoint == 'admin_users' else '' }}">Customers</a>
+        <a href="{{ url_for('catalog') }}" style="margin-top:8px; border-top:1px solid var(--border); padding-top:14px; border-radius:0;">View Storefront &rarr;</a>
+      </nav>
+    </aside>
+
+    <div>
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

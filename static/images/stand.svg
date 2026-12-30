@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f5f3ef"/>
+      <stop offset="100%" stop-color="#e3dfd7"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="100" y1="100" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dcd9d4"/>
+      <stop offset="50%" stop-color="#bab5ad"/>
+      <stop offset="100%" stop-color="#96918a"/>
+    </linearGradient>
+    <filter id="sh" x="70" y="275" width="260" height="55" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="298" rx="108" ry="15" fill="#181715" opacity="0.14" filter="url(#sh)"/>
+  <!-- Base plate -->
+  <path d="M108 286L292 286L272 268L128 268Z" fill="#a8a39b"/>
+  <!-- Swept arch neck -->
+  <path d="M148 274L168 158C171 144 182 138 196 142L284 182L274 198L192 162L174 274Z" fill="url(#alu)"/>
+  <!-- Top angled cradle -->
+  <path d="M92 194L280 124L294 140L106 212Z" fill="#e5e2dc"/>
+  <path d="M106 212L294 140L294 149L106 221Z" fill="#9f9a92"/>
+  <!-- Front lip stopper -->
+  <path d="M90 190L108 184L114 202L96 208Z" fill="#3a3733"/>
+  <!-- Silicone pad -->
+  <line x1="126" y1="192" x2="262" y2="140" stroke="#4f4a44" stroke-width="4" stroke-linecap="round"/>
+</svg>

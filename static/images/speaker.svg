@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f6f3ed"/>
+      <stop offset="100%" stop-color="#e5e0d7"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="80" y1="120" x2="320" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9e7452"/>
+      <stop offset="100%" stop-color="#6b4a30"/>
+    </linearGradient>
+    <filter id="sh" x="50" y="275" width="300" height="55" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="296" rx="118" ry="18" fill="#181715" opacity="0.16" filter="url(#sh)"/>
+  <!-- Rubber feet -->
+  <rect x="108" y="276" width="22" height="10" rx="4" fill="#2c2926"/>
+  <rect x="270" y="276" width="22" height="10" rx="4" fill="#2c2926"/>
+  <!-- Outer walnut frame -->
+  <rect x="74" y="136" width="252" height="146" rx="28" fill="url(#wood)"/>
+  <!-- Acoustic fabric front -->
+  <rect x="90" y="152" width="220" height="114" rx="18" fill="#3a3733"/>
+  <!-- Speaker drivers (subtle silhouette) -->
+  <circle cx="152" cy="209" r="36" fill="#2c2a27"/>
+  <circle cx="152" cy="209" r="14" fill="#46423d"/>
+  <circle cx="248" cy="209" r="36" fill="#2c2a27"/>
+  <circle cx="248" cy="209" r="14" fill="#46423d"/>
+  <!-- Woven lines -->
+  <g stroke="#4b4741" stroke-width="1.5" opacity="0.45">
+    <line x1="94" y1="170" x2="306" y2="170"/>
+    <line x1="94" y1="186" x2="306" y2="186"/>
+    <line x1="94" y1="202" x2="306" y2="202"/>
+    <line x1="94" y1="218" x2="306" y2="218"/>
+    <line x1="94" y1="234" x2="306" y2="234"/>
+    <line x1="94" y1="250" x2="306" y2="250"/>
+  </g>
+  <!-- Top control knobs -->
+  <rect x="132" y="128" width="24" height="8" rx="4" fill="#d3b996"/>
+  <rect x="166" y="128" width="14" height="8" rx="4" fill="#b6b0a6"/>
+  <circle cx="290" cy="166" r="3" fill="#d8a27a"/>
+</svg>

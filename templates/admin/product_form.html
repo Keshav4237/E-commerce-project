@@ -1,0 +1,93 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit Product' if is_edit else 'New Product' }} — {{ app_name }}{% endblock %}
+
+{% block admin_content %}
+<div style="margin-bottom:20px;">
+  <a href="{{ url_for('admin_products') }}" style="font-size:13.5px; color:var(--ink-muted);">&larr; Back to Products</a>
+  <h1 class="serif" style="font-size:30px; margin-top:6px;">{{ 'Edit Product' if is_edit else 'Create New Product' }}</h1>
+</div>
+
+<form action="{{ url_for('admin_product_edit', product_id=product_id) if is_edit else url_for('admin_product_new') }}" method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="name">Product Name</label>
+      <input id="name" name="name" type="text" class="form-control" required value="{{ form.name }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="slug">URL Slug (optional)</label>
+      <input id="slug" name="slug" type="text" class="form-control" value="{{ form.slug }}" placeholder="auto-generated-from-name">
+    </div>
+  </div>
+
+  <div class="form-row-3">
+    <div class="form-group">
+      <label class="form-label" for="category_id">Category</label>
+      <select id="category_id" name="category_id" class="form-control" required>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if form.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="price">Price ($)</label>
+      <input id="price" name="price" type="number" step="0.01" min="0" class="form-control" required value="{{ form.price }}" placeholder="99.00">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="compare_at_price">Compare-at Price ($)</label>
+      <input id="compare_at_price" name="compare_at_price" type="number" step="0.01" min="0" class="form-control" value="{{ form.compare_at_price }}" placeholder="Optional sale strike">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="stock">Stock Quantity</label>
+      <input id="stock" name="stock" type="number" min="0" step="1" class="form-control" required value="{{ form.stock }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="image_filename">Studio Illustration</label>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="image_filename" name="image_filename" class="form-control" data-image-preview="product-img-preview" data-base-path="{{ url_for('static', filename='images/') }}">
+          {% for filename, label in images %}
+            <option value="{{ filename }}" {% if form.image_filename == filename %}selected{% endif %}>{{ label }} ({{ filename }})</option>
+          {% endfor %}
+        </select>
+        <img id="product-img-preview" src="{{ url_for('static', filename='images/' ~ form.image_filename) }}" alt="Selected preview" class="thumb-sm">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="short_description">Short Description</label>
+    <input id="short_description" name="short_description" type="text" class="form-control" required maxlength="220" value="{{ form.short_description }}" placeholder="One-sentence summary shown on product cards">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="description">Full Description</label>
+    <textarea id="description" name="description" class="form-control" style="min-height:110px;">{{ form.description }}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="specs_text">Specifications (one <code>Key: Value</code> per line)</label>
+    <textarea id="specs_text" name="specs_text" class="form-control" style="min-height:100px;" placeholder="Material: Anodized aluminum&#10;Weight: 250 g">{{ form.specs_text }}</textarea>
+    <div class="form-hint">Stored natively as <code>JSONB</code> in the PostgreSQL <code>specs_json</code> column.</div>
+  </div>
+
+  <div style="display:flex; gap:24px; margin:18px 0 24px; flex-wrap:wrap;">
+    <label class="checkbox-row">
+      <input type="checkbox" name="is_active" value="1" {% if form.is_active %}checked{% endif %}>
+      <span>Active (visible in storefront)</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="is_featured" value="1" {% if form.is_featured %}checked{% endif %}>
+      <span>Featured on homepage</span>
+    </label>
+  </div>
+
+  <div style="display:flex; gap:10px;">
+    <button type="submit" class="btn btn-primary">{{ 'Save Changes' if is_edit else 'Create Product' }}</button>
+    <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

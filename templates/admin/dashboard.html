@@ -1,0 +1,94 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Overview — {{ app_name }}{% endblock %}
+
+{% block admin_content %}
+<div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+  <div>
+    <h1 class="serif" style="font-size:30px; margin-bottom:4px;">Store Overview</h1>
+    <p class="section-subtitle">Live metrics queried directly from PostgreSQL.</p>
+  </div>
+  <a href="{{ url_for('admin_product_new') }}" class="btn btn-primary btn-sm">+ Add Product</a>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Revenue</div>
+    <div class="kpi-value">{{ stats.revenue_cents | money }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Orders</div>
+    <div class="kpi-value">{{ stats.order_count }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Active Products</div>
+    <div class="kpi-value">{{ stats.product_count }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Customers</div>
+    <div class="kpi-value">{{ stats.customer_count }}</div>
+  </div>
+</div>
+
+<div class="admin-grid-2">
+  <div class="card" style="padding:0; overflow:hidden;">
+    <div style="padding:18px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">Recent Orders</h3>
+      <a href="{{ url_for('admin_orders') }}" style="font-size:13px; font-weight:600; color:var(--accent);">Manage all &rarr;</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in recent_orders %}
+            <tr>
+              <td><a href="{{ url_for('order_detail', order_number=order.order_number) }}" style="font-weight:600; text-decoration:underline;">{{ order.order_number }}</a></td>
+              <td>{{ order.customer_name }}</td>
+              <td><span class="status-pill status-{{ order.status }}">{{ order.status | status_label }}</span></td>
+              <td><strong>{{ order.total_cents | money }}</strong></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" style="color:var(--ink-muted); text-align:center; padding:28px;">No orders yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <div class="card">
+      <h3 style="margin-bottom:12px;">Low Stock Alerts</h3>
+      {% if low_stock_products %}
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          {% for p in low_stock_products %}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13.5px;">
+              <a href="{{ url_for('admin_product_edit', product_id=p.id) }}" style="font-weight:500;">{{ p.name }}</a>
+              <span class="badge {{ 'badge-out' if p.stock == 0 else 'badge-low' }}">{{ p.stock }} left</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="font-size:13.5px; color:var(--ink-muted); margin:0;">All active products have healthy stock levels.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px;">Inventory by Category</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        {% for row in category_breakdown %}
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;">
+            <span>{{ row.name }}</span>
+            <span style="color:var(--ink-muted);">{{ row.product_count }} SKUs · {{ row.total_units }} units</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

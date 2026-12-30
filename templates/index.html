@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — Thoughtful Objects for Daily Rituals{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div>
+        <span class="eyebrow">Autumn / Winter Collection</span>
+        <h1>Objects crafted for calm, focused living.</h1>
+        <p class="hero-lead">
+          Discover tactile audio gear, minimalist workspace essentials, and sculptural home goods curated to last for years.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ url_for('catalog') }}" class="btn btn-primary btn-lg">Explore Collection</a>
+          <a href="{{ url_for('catalog', category='audio') }}" class="btn btn-secondary btn-lg">Shop Audio</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <a href="{{ url_for('product_detail', slug='solace-anc-headphones') }}" class="hero-tile" aria-label="Solace ANC Headphones">
+          <img src="{{ url_for('static', filename='images/headphones.svg') }}" alt="Solace ANC Headphones">
+        </a>
+        <a href="{{ url_for('product_detail', slug='halo-ambient-desk-lamp') }}" class="hero-tile" aria-label="Halo Ambient Desk Lamp">
+          <img src="{{ url_for('static', filename='images/lamp.svg') }}" alt="Halo Ambient Desk Lamp">
+        </a>
+        <a href="{{ url_for('product_detail', slug='meridian-field-watch') }}" class="hero-tile" aria-label="Meridian Field Watch">
+          <img src="{{ url_for('static', filename='images/watch.svg') }}" alt="Meridian Field Watch">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:16px;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Shop by Category</h2>
+        <p class="section-subtitle">Four focused collections built around daily routines.</p>
+      </div>
+      <a href="{{ url_for('catalog') }}" class="text-link">View all goods &rarr;</a>
+    </div>
+    <div class="category-grid">
+      {% for cat in categories %}
+        <a href="{{ url_for('catalog', category=cat.slug) }}" class="category-card">
+          <div>
+            <h3>{{ cat.name }}</h3>
+            <p>{{ cat.description }}</p>
+          </div>
+          <span class="category-meta">{{ cat.product_count }} item{{ '' if cat.product_count == 1 else 's' }} &rarr;</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Featured Essentials</h2>
+        <p class="section-subtitle">Studio favorites rated highest by our community.</p>
+      </div>
+      <a href="{{ url_for('catalog', sort='featured') }}" class="text-link">Browse catalog &rarr;</a>
+    </div>
+    <div class="product-grid">
+      {% for product in featured_products %}
+        <article class="product-card">
+          <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-media">
+            <img src="{{ url_for('static', filename='images/' ~ product.image_filename) }}" alt="{{ product.name }}">
+            <div class="product-badges">
+              {% if product.compare_at_cents and product.compare_at_cents > product.price_cents %}
+                <span class="badge badge-sale">Sale</span>
+              {% endif %}
+              {% if product.stock == 0 %}
+                <span class="badge badge-out">Sold Out</span>
+              {% elif product.stock <= 10 %}
+                <span class="badge badge-low">Low Stock</span>
+              {% endif %}
+            </div>
+          </a>
+          <div class="product-body">
+            <div class="product-cat">{{ product.category_name }}</div>
+            <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-title">{{ product.name }}</a>
+            <p class="product-excerpt">{{ product.short_description }}</p>
+            {% if product.review_count > 0 %}
+              <div style="font-size:12.5px; color:var(--ink-muted); margin-bottom:12px;">
+                <span class="stars">&#9733;</span> {{ "%.1f"|format(product.avg_rating) }} ({{ product.review_count }})
+              </div>
+            {% endif %}
+            <div class="product-footer">
+              <div class="price-group">
+                <span class="price">{{ product.price_cents | money }}</span>
+                {% if product.compare_at_cents and product.compare_at_cents > product.price_cents %}
+                  <span class="price-compare">{{ product.compare_at_cents | money }}</span>
+                {% endif %}
+              </div>
+              <form action="{{ url_for('cart_add') }}" method="post" class="js-add-to-cart">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="next" value="{{ current_full_path }}">
+                <button type="submit" class="btn btn-primary btn-sm" {% if product.stock == 0 %}disabled{% endif %}>
+                  {{ 'Out of Stock' if product.stock == 0 else 'Add to Bag' }}
+                </button>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:12px;">
+  <div class="container">
+    <div class="values-grid">
+      <div class="value-item">
+        <h4>PostgreSQL Inventory Locking</h4>
+        <p>Every checkout runs inside an atomic PostgreSQL transaction with <code>FOR UPDATE</code> row locks before confirming orders.</p>
+      </div>
+      <div class="value-item">
+        <h4>Complimentary Shipping</h4>
+        <p>Orders over $150 ship free automatically, with transparent flat-rate $12 shipping below the threshold.</p>
+      </div>
+      <div class="value-item">
+        <h4>30-Day Studio Guarantee</h4>
+        <p>Live with your gear at home or your desk. Returns and exchanges are simple and hassle-free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

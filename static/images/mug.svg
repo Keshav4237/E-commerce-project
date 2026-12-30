@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#e5dfd5"/>
+    </radialGradient>
+    <filter id="sh" x="110" y="290" width="180" height="50" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="308" rx="68" ry="14" fill="#181715" opacity="0.16" filter="url(#sh)"/>
+  <!-- Handle -->
+  <path d="M258 176H278C299 176 312 192 312 214C312 238 296 254 274 254H258" stroke="#e4ddd0" stroke-width="20" stroke-linecap="round"/>
+  <path d="M258 176H278C299 176 312 192 312 214C312 238 296 254 274 254H258" stroke="#c8beac" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <!-- Mug body -->
+  <path d="M126 150H264V264C264 287 245 304 222 304H168C145 304 126 287 126 264V150Z" fill="#ebe4d8"/>
+  <!-- Raw stoneware base dip -->
+  <path d="M126 256H264V264C264 287 245 304 222 304H168C145 304 126 287 126 264V256Z" fill="#c79e7c"/>
+  <!-- Rim & coffee inside -->
+  <ellipse cx="195" cy="150" rx="69" ry="16" fill="#d8cfc0"/>
+  <ellipse cx="195" cy="150" rx="61" ry="12" fill="#5c3e2c"/>
+  <!-- Subtle stoneware speckles -->
+  <g fill="#7d6e5f" opacity="0.45">
+    <circle cx="152" cy="196" r="1.8"/>
+    <circle cx="176" cy="224" r="1.4"/>
+    <circle cx="228" cy="188" r="2"/>
+    <circle cx="212" cy="236" r="1.6"/>
+    <circle cx="164" cy="242" r="1.5"/>
+    <circle cx="242" cy="218" r="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Checkout — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <nav class="breadcrumb">
+      <a href="{{ url_for('index') }}">Home</a>
+      <span>/</span>
+      <a href="{{ url_for('cart_view') }}">Bag</a>
+      <span>/</span>
+      <span>Checkout</span>
+    </nav>
+    <h1>Checkout</h1>
+    <p class="section-subtitle">Complete your demo order below. No real card is charged.</p>
+  </div>
+
+  <form action="{{ url_for('checkout') }}" method="post" class="split-layout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="card">
+      <h3 style="margin-bottom:18px;">Shipping Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="shipping_name">Full Name</label>
+          <input id="shipping_name" name="shipping_name" type="text" class="form-control" required value="{{ form.get('shipping_name', '') }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="shipping_email">Email Address</label>
+          <input id="shipping_email" name="shipping_email" type="email" class="form-control" required value="{{ form.get('shipping_email', '') }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="shipping_phone">Phone (optional)</label>
+          <input id="shipping_phone" name="shipping_phone" type="tel" class="form-control" value="{{ form.get('shipping_phone', '') }}" placeholder="555-0148">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="shipping_country">Country</label>
+          <input id="shipping_country" name="shipping_country" type="text" class="form-control" required value="{{ form.get('shipping_country', 'United States') }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="shipping_address">Street Address</label>
+        <input id="shipping_address" name="shipping_address" type="text" class="form-control" required value="{{ form.get('shipping_address', '') }}" placeholder="123 Studio Way, Apt 4">
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label" for="shipping_city">City</label>
+          <input id="shipping_city" name="shipping_city" type="text" class="form-control" required value="{{ form.get('shipping_city', '') }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="shipping_state">State / Region</label>
+          <input id="shipping_state" name="shipping_state" type="text" class="form-control" required value="{{ form.get('shipping_state', '') }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="shipping_postal">Postal Code</label>
+          <input id="shipping_postal" name="shipping_postal" type="text" class="form-control" required value="{{ form.get('shipping_postal', '') }}">
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 12px;">Payment Method (Demo)</h3>
+      <label class="radio-card">
+        <input type="radio" name="payment_method" value="demo_card" {% if form.get('payment_method', 'demo_card') == 'demo_card' %}checked{% endif %} style="margin-top:4px;">
+        <div>
+          <strong>Simulated Card Payment</strong>
+          <div style="font-size:13px; color:var(--ink-muted);">Marks the order as <em>Paid</em> immediately without processing a real card.</div>
+        </div>
+      </label>
+
+      <label class="radio-card">
+        <input type="radio" name="payment_method" value="cash_on_delivery" {% if form.get('payment_method') == 'cash_on_delivery' %}checked{% endif %} style="margin-top:4px;">
+        <div>
+          <strong>Cash on Delivery</strong>
+          <div style="font-size:13px; color:var(--ink-muted);">Creates the order with status <em>Pending</em> until collected.</div>
+        </div>
+      </label>
+    </div>
+
+    <aside class="card" style="position:sticky; top:90px;">
+      <h3 style="margin-bottom:16px;">Order Review ({{ cart.item_count }})</h3>
+      <div style="margin-bottom:16px;">
+        {% for item in cart.items %}
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+            <img src="{{ url_for('static', filename='images/' ~ item.image_filename) }}" alt="{{ item.name }}" class="thumb-sm">
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ item.name }}</div>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Qty {{ item.quantity }}</div>
+            </div>
+            <div style="font-size:14px; font-weight:600;">{{ item.line_total_cents | money }}</div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ cart.subtotal_cents | money }}</span>
+        </div>
+        {% if cart.coupon %}
+          <div class="summary-row" style="color:var(--forest);">
+            <span>Discount ({{ cart.coupon.code }})</span>
+            <span>&minus;{{ cart.discount_cents | money }}</span>
+          </div>
+        {% endif %}
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>{% if cart.shipping_cents == 0 %}<strong style="color:var(--forest);">Free</strong>{% else %}{{ cart.shipping_cents | money }}{% endif %}</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total Due</span>
+          <span>{{ cart.total_cents | money }}</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:16px;">Place Order</button>
+      <a href="{{ url_for('cart_view') }}" class="btn btn-ghost btn-sm btn-block" style="margin-top:6px;">Back to Bag</a>
+    </aside>
+  </form>
+</div>
+{% endblock %}

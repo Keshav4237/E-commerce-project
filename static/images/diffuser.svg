@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f7f5f0"/>
+      <stop offset="100%" stop-color="#e5e0d7"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="200" y1="138" x2="200" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sh" x="110" y="290" width="180" height="50" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="306" rx="68" ry="14" fill="#181715" opacity="0.14" filter="url(#sh)"/>
+  <!-- Mist plume -->
+  <path d="M200 136C188 118 214 102 198 76" stroke="url(#mist)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M190 132C182 118 192 104 186 90" stroke="url(#mist)" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <!-- Ceramic vase body -->
+  <path d="M174 138H226C236 184 268 206 268 250C268 286 238 304 200 304C162 304 132 286 132 250C132 206 164 184 174 138Z" fill="#efe9df"/>
+  <!-- Shadow side -->
+  <path d="M200 138H226C236 184 268 206 268 250C268 286 238 304 200 304V138Z" fill="#e1d9cb" opacity="0.65"/>
+  <!-- Neck opening -->
+  <ellipse cx="200" cy="138" rx="26" ry="7" fill="#cbc1b2"/>
+  <ellipse cx="200" cy="138" rx="16" ry="4" fill="#9a8f80"/>
+  <!-- Subtle warm LED ring at base -->
+  <path d="M150 288C164 298 182 302 200 302C218 302 236 298 250 288" stroke="#f0d3a2" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+</svg>

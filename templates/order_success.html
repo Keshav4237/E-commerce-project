@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — {{ order.order_number }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:720px; padding:56px 24px 72px;">
+  <div class="card" style="text-align:center; padding:44px 36px;">
+    <div style="width:56px; height:56px; border-radius:50%; background:var(--forest-bg); color:var(--forest); display:grid; place-items:center; margin:0 auto 18px; font-size:24px; font-weight:700;">
+      &#10003;
+    </div>
+    <span class="eyebrow" style="color:var(--forest);">Order Confirmed</span>
+    <h1 class="serif" style="font-size:34px; margin-bottom:10px;">Thank you, {{ order.shipping_name.split()[0] }}!</h1>
+    <p style="color:var(--ink-soft); margin-bottom:24px;">
+      Your order <strong>{{ order.order_number }}</strong> has been recorded in PostgreSQL with status
+      <span class="status-pill status-{{ order.status }}">{{ order.status | status_label }}</span>.
+    </p>
+
+    <div style="text-align:left; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:20px 0; margin-bottom:24px;">
+      {% for item in items %}
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+          <img src="{{ url_for('static', filename='images/' ~ item.product_image) }}" alt="{{ item.product_name }}" class="thumb-sm">
+          <div style="flex:1;">
+            <strong>{{ item.product_name }}</strong>
+            <div style="font-size:13px; color:var(--ink-muted);">Qty {{ item.quantity }} &times; {{ item.unit_price_cents | money }}</div>
+          </div>
+          <strong>{{ item.line_total_cents | money }}</strong>
+        </div>
+      {% endfor %}
+      <div class="summary-row summary-total" style="margin-top:14px;">
+        <span>Total</span>
+        <span>{{ order.total_cents | money }}</span>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
+      <a href="{{ url_for('order_detail', order_number=order.order_number) }}" class="btn btn-primary">View Order Receipt</a>
+      <a href="{{ url_for('catalog') }}" class="btn btn-secondary">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% set steps = ['pending', 'paid', 'shipped', 'delivered'] %}
+{% set active_idx = steps.index(order.status) if order.status in steps else -1 %}
+
+<div class="container" style="padding-bottom:64px;">
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+    <div>
+      <nav class="breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a>
+        <span>/</span>
+        <a href="{{ url_for('my_orders') }}">Orders</a>
+        <span>/</span>
+        <span>{{ order.order_number }}</span>
+      </nav>
+      <h1>Order {{ order.order_number }}</h1>
+      <p class="section-subtitle">Placed on {{ order.created_at | short_date }}.</p>
+    </div>
+    <span class="status-pill status-{{ order.status }}" style="font-size:13.5px; padding:6px 14px;">{{ order.status | status_label }}</span>
+  </div>
+
+  {% if order.status != 'cancelled' %}
+    <div class="timeline">
+      {% for step in steps %}
+        <div class="timeline-step {{ 'done' if active_idx >= loop.index0 else '' }}">
+          {{ step | title }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="split-layout">
+    <div class="card">
+      <h3 style="margin-bottom:16px;">Items Ordered</h3>
+      {% for item in items %}
+        <div class="cart-item" style="grid-template-columns:68px 1fr auto;">
+          <img src="{{ url_for('static', filename='images/' ~ item.product_image) }}" alt="{{ item.product_name }}" class="thumb-sm" style="width:68px; height:68px;">
+          <div>
+            <strong>{{ item.product_name }}</strong>
+            <div style="font-size:13.5px; color:var(--ink-muted);">
+              {{ item.unit_price_cents | money }} &times; {{ item.quantity }}
+            </div>
+          </div>
+          <div style="font-weight:700;">{{ item.line_total_cents | money }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <aside style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Payment Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ order.subtotal_cents | money }}</span>
+        </div>
+        {% if order.discount_cents > 0 %}
+          <div class="summary-row" style="color:var(--forest);">
+            <span>Discount {% if order.coupon_code %}({{ order.coupon_code }}){% endif %}</span>
+            <span>&minus;{{ order.discount_cents | money }}</span>
+          </div>
+        {% endif %}
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>{% if order.shipping_cents == 0 %}Free{% else %}{{ order.shipping_cents | money }}{% endif %}</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span>{{ order.total_cents | money }}</span>
+        </div>
+        <div style="font-size:13px; color:var(--ink-muted); margin-top:10px;">
+          Method: {{ 'Simulated Card' if order.payment_method == 'demo_card' else 'Cash on Delivery' }}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Shipping Address</h3>
+        <div style="font-size:14px; color:var(--ink-soft); line-height:1.65;">
+          <strong>{{ order.shipping_name }}</strong><br>
+          {{ order.shipping_address }}<br>
+          {{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_postal }}<br>
+          {{ order.shipping_country }}<br>
+          {{ order.shipping_email }}{% if order.shipping_phone %} &middot; {{ order.shipping_phone }}{% endif %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

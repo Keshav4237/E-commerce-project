@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f6f3ee"/>
+      <stop offset="100%" stop-color="#e5e0d6"/>
+    </radialGradient>
+    <filter id="sh" x="95" y="295" width="210" height="55" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="316" rx="84" ry="15" fill="#181715" opacity="0.16" filter="url(#sh)"/>
+  <!-- Top carry loop -->
+  <path d="M174 114V92C174 82 184 76 200 76C216 76 226 82 226 92V114" stroke="#6c5138" stroke-width="10" stroke-linecap="round"/>
+  <!-- Main waxed canvas body -->
+  <rect x="116" y="106" width="168" height="202" rx="34" fill="#3f463e"/>
+  <!-- Top flap -->
+  <path d="M116 142C116 118 134 106 158 106H242C266 106 284 118 284 142V178C284 190 274 198 262 198H138C126 198 116 190 116 178V142Z" fill="#4b5349"/>
+  <!-- Front lower pocket -->
+  <rect x="136" y="218" width="128" height="72" rx="16" fill="#353b34"/>
+  <line x1="150" y1="234" x2="250" y2="234" stroke="#252924" stroke-width="4" stroke-linecap="round"/>
+  <!-- Leather straps -->
+  <rect x="158" y="148" width="14" height="70" rx="4" fill="#9c6a43"/>
+  <rect x="228" y="148" width="14" height="70" rx="4" fill="#9c6a43"/>
+  <!-- Brass buckles -->
+  <rect x="155" y="186" width="20" height="14" rx="3" stroke="#d5bc8f" stroke-width="3" fill="none"/>
+  <rect x="225" y="186" width="20" height="14" rx="3" stroke="#d5bc8f" stroke-width="3" fill="none"/>
+</svg>

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Your Bag — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <nav class="breadcrumb">
+      <a href="{{ url_for('index') }}">Home</a>
+      <span>/</span>
+      <span>Shopping Bag</span>
+    </nav>
+    <h1>Your Shopping Bag</h1>
+    <p class="section-subtitle">{{ cart.item_count }} item{{ '' if cart.item_count == 1 else 's' }} saved in your database-backed cart.</p>
+  </div>
+
+  {% if cart.items %}
+    <div class="split-layout">
+      <div class="card">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <a href="{{ url_for('product_detail', slug=item.slug) }}" class="cart-thumb">
+              <img src="{{ url_for('static', filename='images/' ~ item.image_filename) }}" alt="{{ item.name }}">
+            </a>
+            <div>
+              <div class="product-cat">{{ item.category_name }}</div>
+              <a href="{{ url_for('product_detail', slug=item.slug) }}" style="font-weight:600; font-size:16px;">{{ item.name }}</a>
+              <div style="font-size:14px; color:var(--ink-muted); margin-top:2px;">
+                {{ item.price_cents | money }} each
+                {% if item.stock <= 5 %}
+                  &nbsp;&middot;&nbsp;<span style="color:var(--warn); font-weight:600;">{{ item.stock }} left</span>
+                {% endif %}
+              </div>
+              <form action="{{ url_for('cart_remove', item_id=item.cart_item_id) }}" method="post" style="margin-top:8px;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm" style="padding-left:0; color:var(--danger);">Remove</button>
+              </form>
+            </div>
+            <div class="cart-item-actions" style="text-align:right;">
+              <div style="font-weight:700; font-size:16px; margin-bottom:8px;">{{ item.line_total_cents | money }}</div>
+              <form action="{{ url_for('cart_update', item_id=item.cart_item_id) }}" method="post" style="display:flex; align-items:center; gap:6px;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.stock }}" class="form-control" style="width:68px; padding:6px 8px; text-align:center;" aria-label="Quantity for {{ item.name }}">
+                <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <aside class="card" style="position:sticky; top:90px;">
+        <h3 style="margin-bottom:14px;">Order Summary</h3>
+
+        {% set progress = ((cart.free_shipping_threshold_cents - cart.remaining_for_free_shipping_cents) / cart.free_shipping_threshold_cents * 100) | round %}
+        <div class="shipping-progress">
+          {% if cart.remaining_for_free_shipping_cents == 0 %}
+            <strong style="color:var(--forest);">You unlocked free shipping!</strong>
+          {% else %}
+            Add <strong>{{ cart.remaining_for_free_shipping_cents | money }}</strong> more for free shipping.
+          {% endif %}
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {{ [0, [100, progress] | min] | max }}%;"></div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ cart.subtotal_cents | money }}</span>
+        </div>
+
+        {% if cart.coupon %}
+          <div class="summary-row" style="color:var(--forest);">
+            <span>Promo ({{ cart.coupon.code }} &minus;{{ cart.coupon.discount_percent }}%)</span>
+            <span>&minus;{{ cart.discount_cents | money }}</span>
+          </div>
+        {% endif %}
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>{% if cart.shipping_cents == 0 %}<strong style="color:var(--forest);">Free</strong>{% else %}{{ cart.shipping_cents | money }}{% endif %}</span>
+        </div>
+
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span>{{ cart.total_cents | money }}</span>
+        </div>
+
+        {% if cart.coupon %}
+          <form action="{{ url_for('remove_coupon') }}" method="post" style="margin:14px 0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-ghost btn-sm btn-block">Remove {{ cart.coupon.code }}</button>
+          </form>
+        {% else %}
+          <form action="{{ url_for('apply_coupon') }}" method="post" class="coupon-row">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="coupon_code" class="form-control" placeholder="Promo code (WELCOME10)">
+            <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+          </form>
+        {% endif %}
+
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg btn-block" style="margin-top:8px;">
+          Proceed to Checkout
+        </a>
+        <a href="{{ url_for('catalog') }}" class="btn btn-ghost btn-block btn-sm" style="margin-top:8px;">Continue Shopping</a>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty-state" style="margin-bottom:64px;">
+      <h2>Your bag is empty</h2>
+      <p>Explore our curated catalog to find something designed for your workspace or home.</p>
+      <a href="{{ url_for('catalog') }}" class="btn btn-primary btn-lg">Start Shopping</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

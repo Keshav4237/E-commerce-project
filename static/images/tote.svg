@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#e5e0d7"/>
+    </radialGradient>
+    <filter id="sh" x="85" y="295" width="230" height="55" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="316" rx="92" ry="15" fill="#181715" opacity="0.14" filter="url(#sh)"/>
+  <!-- Back handle -->
+  <path d="M160 162V120C160 92 178 78 200 78C222 78 240 92 240 120V162" stroke="#c8beac" stroke-width="14" stroke-linecap="round"/>
+  <!-- Tote body -->
+  <path d="M110 156H290L274 306H126L110 156Z" fill="#efe8da"/>
+  <!-- Reinforced base dip -->
+  <path d="M120 256H280L274 306H126L120 256Z" fill="#3b3733"/>
+  <!-- Front handle -->
+  <path d="M150 184V126C150 96 172 80 200 80C228 80 250 96 250 126V184" stroke="#e2d9c8" stroke-width="14" stroke-linecap="round"/>
+  <!-- Stitch details -->
+  <rect x="142" y="168" width="16" height="22" stroke="#8a7e6e" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+  <rect x="242" y="168" width="16" height="22" stroke="#8a7e6e" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+  <!-- Center minimal pocket -->
+  <rect x="166" y="196" width="68" height="48" rx="4" stroke="#d1c7b5" stroke-width="2" fill="#e8e0cf"/>
+</svg>
